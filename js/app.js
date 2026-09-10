@@ -47,7 +47,10 @@
 
   function createAppCard(app, index) {
     const tags = app.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("");
-    const icon = iconMap[app.icon] || iconMap.spark;
+    const hasIconImage = Boolean(app.iconImage);
+    const icon = hasIconImage
+      ? `<img src="${escapeHtml(app.iconImage)}" alt="" loading="lazy" decoding="async" />`
+      : iconMap[app.icon] || iconMap.spark;
     const hasGallery = Array.isArray(app.screenshots) && app.screenshots.length > 0;
     const hasStoreLink = Boolean(app.storeUrl);
     const galleryAction = hasGallery
@@ -69,7 +72,7 @@
       >
         <div class="app-card-content">
           <div class="app-card-top">
-            <span class="app-icon">${icon}</span>
+            <span class="app-icon${hasIconImage ? " app-icon--image" : ""}">${icon}</span>
             <span class="status-badge">${escapeHtml(app.status)}</span>
           </div>
           <h3>${escapeHtml(app.name)}</h3>
