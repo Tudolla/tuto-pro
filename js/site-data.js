@@ -62,8 +62,8 @@ window.portfolioData = {
       name: "Học tiếng Nhật",
       description:
         "Ứng dụng học tiếng Nhật từ bảng chữ cái đến ngữ pháp N5–N1, kết hợp luyện đọc, ôn tập và khám phá văn hóa Nhật Bản.",
-      status: "Đang phát triển",
-      statusColor: "#e6a23c",
+      status: "Đang trên Store",
+      statusColor: "#34b987",
       tags: ["Flutter", "iOS & Android", "In progress"],
       icon: "orbit",
       iconImage: "assets/app1.png",
