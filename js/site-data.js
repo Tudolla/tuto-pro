@@ -79,5 +79,33 @@ window.portfolioData = {
         { src: "assets/j5.png", alt: "Màn hình học bảng chữ cái tiếng Nhật" },
       ],
     },
+    {
+      name: "Sinh viên Gen Z",
+      description:
+        "Ứng dụng đồng hành cùng sinh viên Gen Z trong học tập và cuộc sống hằng ngày.",
+      status: "Đang phát triển",
+      statusColor: "#f59e42",
+      tags: ["Flutter", "Sinh viên", "Coming soon"],
+      icon: "spark",
+      iconImage: "assets/app4.jpeg",
+      accent: "#0b4aa2",
+      background: "#e8f0fc",
+      screenBackground: "#f5f8ff",
+      screenshots: [],
+    },
+    {
+      name: "Kỉ niệm xưa",
+      description:
+        "Không gian lưu giữ hình ảnh, khám phá những câu chuyện và ký ức về Việt Nam xưa.",
+      status: "Đang phát triển",
+      statusColor: "#f59e42",
+      tags: ["Flutter", "Ký ức", "Coming soon"],
+      icon: "layers",
+      iconImage: "assets/app5.png",
+      accent: "#567347",
+      background: "#edf2e8",
+      screenBackground: "#f7faf4",
+      screenshots: [],
+    },
   ],
 };
