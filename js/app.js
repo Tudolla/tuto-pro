@@ -98,6 +98,34 @@
     grid.innerHTML = data.apps.map(createAppCard).join("");
   }
 
+  function setupAppScrolling() {
+    const track = document.getElementById("app-grid");
+    const controls = document.querySelector(".app-scroll-controls");
+    const firstCard = track?.firstElementChild;
+    if (!firstCard || !controls) return;
+
+    const previousButton = controls.querySelector("[data-app-prev]");
+    const nextButton = controls.querySelector("[data-app-next]");
+
+    const updateControls = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      controls.hidden = maxScroll <= 1;
+      previousButton.disabled = track.scrollLeft <= 1;
+      nextButton.disabled = track.scrollLeft >= maxScroll - 1;
+    };
+
+    const scrollApps = (direction) => {
+      const gap = parseFloat(getComputedStyle(track).columnGap);
+      track.scrollBy({ left: (firstCard.offsetWidth + gap) * direction });
+    };
+
+    previousButton.addEventListener("click", () => scrollApps(-1));
+    nextButton.addEventListener("click", () => scrollApps(1));
+    track.addEventListener("scroll", updateControls, { passive: true });
+    window.addEventListener("resize", updateControls);
+    updateControls();
+  }
+
   function createGalleryModal() {
     const modal = document.createElement("div");
     modal.className = "app-modal";
@@ -407,6 +435,7 @@
 
   hydrateProfile();
   renderApps();
+  setupAppScrolling();
   createGalleryModal();
   renderSocials();
   setupNavigation();

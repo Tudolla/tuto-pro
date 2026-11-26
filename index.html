@@ -158,7 +158,11 @@
             </p>
           </div>
 
-          <div class="app-grid" id="app-grid" aria-live="polite"></div>
+          <div class="app-scroll-controls" hidden>
+            <button type="button" aria-label="Ứng dụng trước" aria-controls="app-grid" data-app-prev>←</button>
+            <button type="button" aria-label="Ứng dụng tiếp theo" aria-controls="app-grid" data-app-next>→</button>
+          </div>
+          <div class="app-grid" id="app-grid" role="region" aria-label="Danh sách ứng dụng" aria-live="polite" tabindex="0"></div>
         </div>
       </section>
 

@@ -754,7 +754,7 @@ h1 {
   grid-template-columns: 1.2fr 0.8fr;
   align-items: end;
   gap: 80px;
-  margin-bottom: 60px;
+  margin-bottom: 24px;
 }
 
 .section-heading h2,
@@ -771,11 +771,33 @@ h1 {
   color: var(--muted);
 }
 
+.app-scroll-controls {
+  justify-content: flex-end;
+}
+
+.app-scroll-controls[hidden] {
+  display: none;
+}
+
 .app-grid {
+  --app-grid-gutter: 12px;
   display: flex;
+  margin-inline: calc(-1 * var(--app-grid-gutter));
+  padding: 8px var(--app-grid-gutter) 24px;
   gap: 16px;
   align-items: stretch;
-  justify-content: center;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+  scroll-padding-inline: var(--app-grid-gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 91, 255, 0.35) transparent;
+}
+
+.app-grid:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 .app-card {
@@ -783,9 +805,7 @@ h1 {
   --app-mockup-width: 154px;
   --action-overhang: 20px;
   position: relative;
-  flex: 1 1 0;
-  width: 0;
-  max-width: 224px;
+  flex: 0 0 224px;
   min-height: 450px;
   overflow: hidden;
   background: var(--card-bg, #eceaff);
@@ -1237,12 +1257,12 @@ h1 {
   text-transform: uppercase;
 }
 
-.gallery-controls {
+:is(.app-scroll-controls, .gallery-controls) {
   display: flex;
   gap: 7px;
 }
 
-.gallery-controls button {
+:is(.app-scroll-controls, .gallery-controls) button {
   display: grid;
   width: 36px;
   height: 36px;
@@ -1256,11 +1276,11 @@ h1 {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.gallery-controls button:hover:not(:disabled) {
+:is(.app-scroll-controls, .gallery-controls) button:hover:not(:disabled) {
   transform: translateY(-2px);
 }
 
-.gallery-controls button:disabled {
+:is(.app-scroll-controls, .gallery-controls) button:disabled {
   opacity: 0.22;
   cursor: default;
 }
@@ -1755,20 +1775,8 @@ h1 {
 @media (max-width: 1050px) {
   .hero-grid { gap: 10px; }
   .hero-visual { transform: scale(0.85); transform-origin: center; }
-  .app-grid {
-    justify-content: flex-start;
-    margin-inline: -24px;
-    padding: 8px 24px 24px;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-padding-inline: 24px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(99, 91, 255, 0.35) transparent;
-  }
-  .app-grid::-webkit-scrollbar { height: 5px; }
-  .app-grid::-webkit-scrollbar-thumb { background: rgba(99, 91, 255, 0.35); border-radius: 99px; }
-  .app-card { flex: 0 0 220px; width: 220px; }
+  .app-grid { --app-grid-gutter: 24px; }
+  .app-card { flex-basis: 220px; }
   .about-grid { gap: 60px; }
 }
 
@@ -1820,8 +1828,8 @@ h1 {
   .apps-section { padding-top: 100px; }
   .section-heading h2,
   .about-copy h2 { font-size: 40px; }
-  .app-grid { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
-  .app-card { flex-basis: 218px; width: 218px; min-height: 440px; }
+  .app-grid { --app-grid-gutter: 16px; }
+  .app-card { flex-basis: 218px; min-height: 440px; }
   .app-modal { padding: 14px 0 0; align-items: end; }
   .app-modal-dialog {
     max-height: calc(100dvh - 14px);
@@ -1846,7 +1854,7 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .app-grid { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }

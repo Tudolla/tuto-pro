@@ -109,5 +109,24 @@ window.portfolioData = {
       storeUrl: "https://play.google.com/store/apps/details?id=com.eduino.timevn",
       screenshots: [],
     },
+    {
+      name: "Gia đình là số 1",
+      description:
+        "Không gian để cả nhà trò chuyện, đặt nhắc nhở và theo dõi chi tiêu chung.",
+      status: "Android",
+      statusColor: "#34b987",
+      tags: ["Flutter", "Gia đình"],
+      icon: "layers",
+      accent: "#915333",
+      background: "#f3e8d9",
+      screenBackground: "#fbf7ef",
+      storeUrl: "https://play.google.com/store/apps/details?id=com.eduino.my.family",
+      screenshots: [
+        { src: "assets/f1.jpg", alt: "Tạo nhắc nhở cho gia đình" },
+        { src: "assets/f2.jpg", alt: "Theo dõi chi tiêu gia đình" },
+        { src: "assets/f3.jpg", alt: "Màn hình đăng nhập" },
+        { src: "assets/f4.jpg", alt: "Trang chủ và tiện ích gia đình" },
+      ],
+    },
   ],
 };
